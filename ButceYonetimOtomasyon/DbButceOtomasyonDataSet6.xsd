@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DbButceOtomasyonDataSet6" targetNamespace="http://tempuri.org/DbButceOtomasyonDataSet6.xsd" xmlns:mstns="http://tempuri.org/DbButceOtomasyonDataSet6.xsd" xmlns="http://tempuri.org/DbButceOtomasyonDataSet6.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Settings" AppSettingsPropertyName="DbButceOtomasyonConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="DbButceOtomasyonConnectionString (Settings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.ButceYonetimOtomasyon.Properties.Settings.GlobalReference.Default.DbButceOtomasyonConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="tbl_AccountsTableAdapter" GeneratorDataComponentClassName="tbl_AccountsTableAdapter" Name="tbl_Accounts" UserDataComponentName="tbl_AccountsTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="DbButceOtomasyonConnectionString (Settings)" DbObjectName="DbButceOtomasyon.dbo.tbl_Accounts" DbObjectType="Table" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="false">
+                    <CommandText>SELECT AccountName FROM dbo.tbl_Accounts</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="AccountName" DataSetColumn="AccountName" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DbButceOtomasyonDataSet6" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="True" msprop:Generator_UserDSName="DbButceOtomasyonDataSet6" msprop:Generator_DataSetName="DbButceOtomasyonDataSet6">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="tbl_Accounts" msprop:Generator_RowEvHandlerName="tbl_AccountsRowChangeEventHandler" msprop:Generator_RowDeletedName="tbl_AccountsRowDeleted" msprop:Generator_RowDeletingName="tbl_AccountsRowDeleting" msprop:Generator_RowEvArgName="tbl_AccountsRowChangeEvent" msprop:Generator_TablePropName="tbl_Accounts" msprop:Generator_RowChangedName="tbl_AccountsRowChanged" msprop:Generator_RowChangingName="tbl_AccountsRowChanging" msprop:Generator_TableClassName="tbl_AccountsDataTable" msprop:Generator_RowClassName="tbl_AccountsRow" msprop:Generator_TableVarName="tabletbl_Accounts" msprop:Generator_UserTableName="tbl_Accounts">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="AccountName" msprop:Generator_ColumnPropNameInRow="AccountName" msprop:Generator_ColumnPropNameInTable="AccountNameColumn" msprop:Generator_ColumnVarNameInTable="columnAccountName" msprop:Generator_UserColumnName="AccountName">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

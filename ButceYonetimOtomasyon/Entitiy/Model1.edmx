@@ -1,0 +1,412 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="DbButceOtomasyonModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="tbl_Accounts">
+          <Key>
+            <PropertyRef Name="AccountID" />
+          </Key>
+          <Property Name="AccountID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AccountName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="AccountBalance" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="AccountTarih" Type="datetime" />
+          <Property Name="AccountType" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="tbl_Bildirimler">
+          <Key>
+            <PropertyRef Name="BildirimID" />
+          </Key>
+          <Property Name="BildirimID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BildirimBaşlık" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="BildirimAçıklama" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="BildirimTarih" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_Categories">
+          <Key>
+            <PropertyRef Name="CategoryID" />
+          </Key>
+          <Property Name="CategoryID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CategoryName" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_ChatHistory">
+          <Key>
+            <PropertyRef Name="ChatID" />
+          </Key>
+          <Property Name="ChatID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserID" Type="int" />
+          <Property Name="Sender" Type="nvarchar" MaxLength="50" />
+          <Property Name="Message" Type="nvarchar(max)" />
+          <Property Name="Date" Type="datetime" />
+        </EntityType>
+        <EntityType Name="tbl_Goals">
+          <Key>
+            <PropertyRef Name="GoalID" />
+          </Key>
+          <Property Name="GoalID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GoalName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="TargetAmount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="CurrentAmount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="DeadLine" Type="datetime" />
+          <Property Name="GoalStatus" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_HesapGecmisi">
+          <Key>
+            <PropertyRef Name="HesapGecmisID" />
+          </Key>
+          <Property Name="HesapGecmisID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="HesapAdi" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="HesapGecmisiTutar" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="HesapGecmisiAciklama" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="HesapGecmisiTarih" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_Limits">
+          <Key>
+            <PropertyRef Name="LimitID" />
+          </Key>
+          <Property Name="LimitID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CategoryID" Type="int" Nullable="false" />
+          <Property Name="LimitAmount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="Period" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_Recurring">
+          <Key>
+            <PropertyRef Name="RecurringID" />
+          </Key>
+          <Property Name="RecurringID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AccountName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="CategoryName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="RecurringAmont" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="Aciklama" Type="nvarchar" MaxLength="250" />
+          <Property Name="Periot" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="BaslangicTarihi" Type="datetime" Nullable="false" />
+          <Property Name="BitisTarihi" Type="datetime" Nullable="false" />
+          <Property Name="SonIslemTarihi" Type="datetime" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_Transactions">
+          <Key>
+            <PropertyRef Name="TransactionID" />
+          </Key>
+          <Property Name="TransactionID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SenderAccountName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="RecivierAccountName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="TransactionAmount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="TransactionDate" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_Users">
+          <Key>
+            <PropertyRef Name="UserID" />
+          </Key>
+          <Property Name="UserID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Username" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <Association Name="FK_tbl_Limits_tbl_Categories">
+          <End Role="tbl_Categories" Type="Self.tbl_Categories" Multiplicity="1" />
+          <End Role="tbl_Limits" Type="Self.tbl_Limits" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_Categories">
+              <PropertyRef Name="CategoryID" />
+            </Principal>
+            <Dependent Role="tbl_Limits">
+              <PropertyRef Name="CategoryID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="DbButceOtomasyonModelStoreContainer">
+          <EntitySet Name="tbl_Accounts" EntityType="Self.tbl_Accounts" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_Bildirimler" EntityType="Self.tbl_Bildirimler" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_Categories" EntityType="Self.tbl_Categories" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_ChatHistory" EntityType="Self.tbl_ChatHistory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_Goals" EntityType="Self.tbl_Goals" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_HesapGecmisi" EntityType="Self.tbl_HesapGecmisi" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_Limits" EntityType="Self.tbl_Limits" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_Recurring" EntityType="Self.tbl_Recurring" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_Transactions" EntityType="Self.tbl_Transactions" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_Users" EntityType="Self.tbl_Users" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_tbl_Limits_tbl_Categories" Association="Self.FK_tbl_Limits_tbl_Categories">
+            <End Role="tbl_Categories" EntitySet="tbl_Categories" />
+            <End Role="tbl_Limits" EntitySet="tbl_Limits" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="DbButceOtomasyonModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="tbl_Transactions">
+          <Key>
+            <PropertyRef Name="TransactionID" />
+          </Key>
+          <Property Name="TransactionID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SenderAccountName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="RecivierAccountName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TransactionAmount" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TransactionDate" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="tbl_Users">
+          <Key>
+            <PropertyRef Name="UserID" />
+          </Key>
+          <Property Name="UserID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Username" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="FullName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityContainer Name="DbButceOtomasyonEntities7" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="tbl_Transactions" EntityType="Self.tbl_Transactions" />
+          <EntitySet Name="tbl_Users" EntityType="Self.tbl_Users" />
+          <EntitySet Name="tbl_Bildirimler" EntityType="DbButceOtomasyonModel.tbl_Bildirimler" />
+          <EntitySet Name="tbl_HesapGecmisi" EntityType="DbButceOtomasyonModel.tbl_HesapGecmisi" />
+          <EntitySet Name="tbl_Categories" EntityType="DbButceOtomasyonModel.tbl_Categories" />
+          <EntitySet Name="tbl_Accounts" EntityType="DbButceOtomasyonModel.tbl_Accounts" />
+          <EntitySet Name="tbl_Goals" EntityType="DbButceOtomasyonModel.tbl_Goals" />
+          <EntitySet Name="tbl_Recurring" EntityType="DbButceOtomasyonModel.tbl_Recurring" />
+          <EntitySet Name="tbl_Limits" EntityType="DbButceOtomasyonModel.tbl_Limits" />
+          <AssociationSet Name="FK_tbl_Limits_tbl_Categories" Association="DbButceOtomasyonModel.FK_tbl_Limits_tbl_Categories">
+            <End Role="tbl_Categories" EntitySet="tbl_Categories" />
+            <End Role="tbl_Limits" EntitySet="tbl_Limits" />
+          </AssociationSet>
+          <EntitySet Name="tbl_ChatHistory" EntityType="DbButceOtomasyonModel.tbl_ChatHistory" />
+        </EntityContainer>
+        <EntityType Name="tbl_Bildirimler">
+          <Key>
+            <PropertyRef Name="BildirimID" />
+          </Key>
+          <Property Name="BildirimID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BildirimBaşlık" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BildirimAçıklama" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="BildirimTarih" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="tbl_HesapGecmisi">
+          <Key>
+            <PropertyRef Name="HesapGecmisID" />
+          </Key>
+          <Property Name="HesapGecmisID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="HesapAdi" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="HesapGecmisiTutar" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="HesapGecmisiAciklama" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="HesapGecmisiTarih" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="tbl_Categories">
+          <Key>
+            <PropertyRef Name="CategoryID" />
+          </Key>
+          <Property Name="CategoryID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CategoryName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="tbl_Limits" Relationship="DbButceOtomasyonModel.FK_tbl_Limits_tbl_Categories" FromRole="tbl_Categories" ToRole="tbl_Limits" />
+        </EntityType>
+        <EntityType Name="tbl_Accounts">
+          <Key>
+            <PropertyRef Name="AccountID" />
+          </Key>
+          <Property Name="AccountID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AccountName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="AccountBalance" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="AccountTarih" Type="DateTime" Precision="3" />
+          <Property Name="AccountType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="tbl_Goals">
+          <Key>
+            <PropertyRef Name="GoalID" />
+          </Key>
+          <Property Name="GoalID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GoalName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TargetAmount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="CurrentAmount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="DeadLine" Type="DateTime" Precision="3" />
+          <Property Name="GoalStatus" Type="Boolean" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_Recurring">
+          <Key>
+            <PropertyRef Name="RecurringID" />
+          </Key>
+          <Property Name="RecurringID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AccountName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CategoryName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RecurringAmont" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="Aciklama" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Periot" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BaslangicTarihi" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="BitisTarihi" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="SonIslemTarihi" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_Limits">
+          <Key>
+            <PropertyRef Name="LimitID" />
+          </Key>
+          <Property Name="LimitID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CategoryID" Type="Int32" Nullable="false" />
+          <Property Name="LimitAmount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="Period" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="tbl_Categories" Relationship="DbButceOtomasyonModel.FK_tbl_Limits_tbl_Categories" FromRole="tbl_Limits" ToRole="tbl_Categories" />
+        </EntityType>
+        <Association Name="FK_tbl_Limits_tbl_Categories">
+          <End Type="DbButceOtomasyonModel.tbl_Categories" Role="tbl_Categories" Multiplicity="1" />
+          <End Type="DbButceOtomasyonModel.tbl_Limits" Role="tbl_Limits" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_Categories">
+              <PropertyRef Name="CategoryID" />
+            </Principal>
+            <Dependent Role="tbl_Limits">
+              <PropertyRef Name="CategoryID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="tbl_ChatHistory">
+          <Key>
+            <PropertyRef Name="ChatID" />
+          </Key>
+          <Property Name="ChatID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserID" Type="Int32" />
+          <Property Name="Sender" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Message" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Date" Type="DateTime" Precision="3" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="DbButceOtomasyonModelStoreContainer" CdmEntityContainer="DbButceOtomasyonEntities7">
+          <EntitySetMapping Name="tbl_Transactions">
+            <EntityTypeMapping TypeName="DbButceOtomasyonModel.tbl_Transactions">
+              <MappingFragment StoreEntitySet="tbl_Transactions">
+                <ScalarProperty Name="TransactionID" ColumnName="TransactionID" />
+                <ScalarProperty Name="SenderAccountName" ColumnName="SenderAccountName" />
+                <ScalarProperty Name="RecivierAccountName" ColumnName="RecivierAccountName" />
+                <ScalarProperty Name="TransactionAmount" ColumnName="TransactionAmount" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_Users">
+            <EntityTypeMapping TypeName="DbButceOtomasyonModel.tbl_Users">
+              <MappingFragment StoreEntitySet="tbl_Users">
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_Bildirimler">
+            <EntityTypeMapping TypeName="DbButceOtomasyonModel.tbl_Bildirimler">
+              <MappingFragment StoreEntitySet="tbl_Bildirimler">
+                <ScalarProperty Name="BildirimTarih" ColumnName="BildirimTarih" />
+                <ScalarProperty Name="BildirimAçıklama" ColumnName="BildirimAçıklama" />
+                <ScalarProperty Name="BildirimBaşlık" ColumnName="BildirimBaşlık" />
+                <ScalarProperty Name="BildirimID" ColumnName="BildirimID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_HesapGecmisi">
+            <EntityTypeMapping TypeName="DbButceOtomasyonModel.tbl_HesapGecmisi">
+              <MappingFragment StoreEntitySet="tbl_HesapGecmisi">
+                <ScalarProperty Name="HesapGecmisiTarih" ColumnName="HesapGecmisiTarih" />
+                <ScalarProperty Name="HesapGecmisiAciklama" ColumnName="HesapGecmisiAciklama" />
+                <ScalarProperty Name="HesapGecmisiTutar" ColumnName="HesapGecmisiTutar" />
+                <ScalarProperty Name="HesapAdi" ColumnName="HesapAdi" />
+                <ScalarProperty Name="HesapGecmisID" ColumnName="HesapGecmisID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_Categories">
+            <EntityTypeMapping TypeName="DbButceOtomasyonModel.tbl_Categories">
+              <MappingFragment StoreEntitySet="tbl_Categories">
+                <ScalarProperty Name="CategoryName" ColumnName="CategoryName" />
+                <ScalarProperty Name="CategoryID" ColumnName="CategoryID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_Accounts">
+            <EntityTypeMapping TypeName="DbButceOtomasyonModel.tbl_Accounts">
+              <MappingFragment StoreEntitySet="tbl_Accounts">
+                <ScalarProperty Name="AccountType" ColumnName="AccountType" />
+                <ScalarProperty Name="AccountTarih" ColumnName="AccountTarih" />
+                <ScalarProperty Name="AccountBalance" ColumnName="AccountBalance" />
+                <ScalarProperty Name="AccountName" ColumnName="AccountName" />
+                <ScalarProperty Name="AccountID" ColumnName="AccountID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_Goals">
+            <EntityTypeMapping TypeName="DbButceOtomasyonModel.tbl_Goals">
+              <MappingFragment StoreEntitySet="tbl_Goals">
+                <ScalarProperty Name="GoalStatus" ColumnName="GoalStatus" />
+                <ScalarProperty Name="DeadLine" ColumnName="DeadLine" />
+                <ScalarProperty Name="CurrentAmount" ColumnName="CurrentAmount" />
+                <ScalarProperty Name="TargetAmount" ColumnName="TargetAmount" />
+                <ScalarProperty Name="GoalName" ColumnName="GoalName" />
+                <ScalarProperty Name="GoalID" ColumnName="GoalID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_Recurring">
+            <EntityTypeMapping TypeName="DbButceOtomasyonModel.tbl_Recurring">
+              <MappingFragment StoreEntitySet="tbl_Recurring">
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="SonIslemTarihi" ColumnName="SonIslemTarihi" />
+                <ScalarProperty Name="BitisTarihi" ColumnName="BitisTarihi" />
+                <ScalarProperty Name="BaslangicTarihi" ColumnName="BaslangicTarihi" />
+                <ScalarProperty Name="Periot" ColumnName="Periot" />
+                <ScalarProperty Name="Aciklama" ColumnName="Aciklama" />
+                <ScalarProperty Name="RecurringAmont" ColumnName="RecurringAmont" />
+                <ScalarProperty Name="CategoryName" ColumnName="CategoryName" />
+                <ScalarProperty Name="AccountName" ColumnName="AccountName" />
+                <ScalarProperty Name="RecurringID" ColumnName="RecurringID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_Limits">
+            <EntityTypeMapping TypeName="DbButceOtomasyonModel.tbl_Limits">
+              <MappingFragment StoreEntitySet="tbl_Limits">
+                <ScalarProperty Name="Period" ColumnName="Period" />
+                <ScalarProperty Name="LimitAmount" ColumnName="LimitAmount" />
+                <ScalarProperty Name="CategoryID" ColumnName="CategoryID" />
+                <ScalarProperty Name="LimitID" ColumnName="LimitID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_ChatHistory">
+            <EntityTypeMapping TypeName="DbButceOtomasyonModel.tbl_ChatHistory">
+              <MappingFragment StoreEntitySet="tbl_ChatHistory">
+                <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="Message" ColumnName="Message" />
+                <ScalarProperty Name="Sender" ColumnName="Sender" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="ChatID" ColumnName="ChatID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
